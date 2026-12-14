@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TitleForge — Viral Title &amp; Hashtag Generator for Short Videos</title>
+<meta name="description" content="Free open-source tool that generates scroll-stopping titles and hashtag sets for YouTube Shorts, TikTok, Instagram Reels and Facebook Reels.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">TF</span>
+      <div>
+        <h1>TitleForge</h1>
+        <p>Viral title &amp; hashtag generator for short videos</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="genHeading">
+    <h2 id="genHeading">Generate titles</h2>
+
+    <label class="field">
+      <span>What is your video about?</span>
+      <input id="topicInput" type="text" maxlength="80"
+             placeholder="e.g. GTA 6 giant snake, winter socks review, funny cat"
+             autocomplete="off">
+    </label>
+
+    <div class="grid-2">
+      <label class="field">
+        <span>Category</span>
+        <select id="categorySelect">
+          <option value="gaming">🎮 Gaming</option>
+          <option value="funny">😂 Funny</option>
+          <option value="product">🛍️ Product / Shopping</option>
+          <option value="food">🍔 Food</option>
+          <option value="travel">✈️ Travel</option>
+          <option value="tech">📱 Tech</option>
+          <option value="fitness">💪 Fitness</option>
+          <option value="general">🌐 General</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Platform</span>
+        <select id="platformSelect">
+          <option value="shorts">YouTube Shorts</option>
+          <option value="tiktok">TikTok</option>
+          <option value="reels">Instagram / Facebook Reels</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid-2">
+      <label class="field">
+        <span>Style</span>
+        <select id="styleSelect">
+          <option value="clickbait">🔥 Clickbait</option>
+          <option value="question">❓ Question</option>
+          <option value="list">🔢 List / Number</option>
+          <option value="clean">✨ Clean &amp; Simple</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>How many titles?</span>
+        <select id="countSelect">
+          <option value="5">5 titles</option>
+          <option value="10" selected>10 titles</option>
+          <option value="15">15 titles</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="generateBtn" class="btn btn-primary btn-block" type="button">
+      ⚡ Generate Titles &amp; Hashtags
+    </button>
+    <p class="hint">Tip: press <kbd>Enter</kbd> in the topic box to generate. Everything runs in your browser — no data is sent anywhere.</p>
+  </section>
+
+  <section id="resultsSection" class="card hidden" aria-labelledby="resultsHeading">
+    <div class="results-head">
+      <h2 id="resultsHeading">Your titles</h2>
+      <button id="copyAllBtn" class="btn btn-ghost" type="button">📋 Copy all</button>
+    </div>
+    <ol id="titleList" class="title-list"></ol>
+
+    <h3>Hashtag set</h3>
+    <p id="hashtagBox" class="hashtag-box"></p>
+    <button id="copyTagsBtn" class="btn btn-ghost" type="button">📋 Copy hashtags</button>
+  </section>
+
+  <section class="card" aria-labelledby="historyHeading">
+    <div class="results-head">
+      <h2 id="historyHeading">Recent topics</h2>
+      <button id="clearHistoryBtn" class="btn btn-ghost" type="button">Clear</button>
+    </div>
+    <ul id="historyList" class="history-list"></ul>
+    <p id="historyEmpty" class="hint">Nothing yet — generate your first titles above.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>TitleForge is free and open source (MIT License). Built for creators everywhere.</p>
+    <p>This project is tested with BrowserStack.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
